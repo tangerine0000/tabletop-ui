@@ -1,0 +1,84 @@
+{
+  "typography": {
+    "--f-ui": "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "--f-display": "'Be Vietnam Pro Display', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "--f-title": "'Phudu', 'Be Vietnam Pro', system-ui, sans-serif",
+    "--f-ui-num": "'Saigon Digits', var(--f-ui)",
+    "--f-display-num": "'Saigon Digits', var(--f-display)"
+  },
+  "fontSize": {
+    "--fs-xs": "11px",
+    "--fs-sm": "12px",
+    "--fs-md": "14px",
+    "--fs-lg": "16px",
+    "--fs-xl": "18px",
+    "--fs-2xl": "22px",
+    "--fs-3xl": "26px",
+    "--fs-4xl": "34px",
+    "--fs-5xl": "40px",
+    "--fs-board-xs": "1.2cqw",
+    "--fs-board-sm": "1.28cqw",
+    "--fs-board-md": "1.38cqw",
+    "--fs-board-lg": "1.6cqw",
+    "--fs-board-xl": "2.6cqw",
+    "--fs-stage-xs": "clamp(9px, 2.8cqw, 11px)",
+    "--fs-stage-sm": "clamp(10px, 3.4cqw, 14px)",
+    "--fs-stage-md": "clamp(10px, 3.6cqw, 15px)",
+    "--fs-stage-lg": "clamp(10px, 4cqw, 18px)",
+    "--fs-stage-title": "clamp(13px, 5cqw, 24px)"
+  },
+  "fontWeight": {
+    "--fw-regular": "400",
+    "--fw-semibold": "600",
+    "--fw-bold": "700",
+    "--fw-heavy": "800"
+  },
+  "radius": {
+    "--r-xs": "4px",
+    "--r-sm": "10px",
+    "--r-md": "14px",
+    "--r-lg": "20px",
+    "--r-pill": "999px",
+    "--r-round": "999px"
+  },
+  "spacing": {
+    "--sp-1": "2px",
+    "--sp-2": "4px",
+    "--sp-3": "6px",
+    "--sp-4": "8px",
+    "--sp-5": "10px",
+    "--sp-6": "12px",
+    "--sp-8": "16px",
+    "--sp-10": "20px",
+    "--sp-12": "24px"
+  },
+  "shadow": {
+    "--shadow-sm": "0 2px 6px rgba(0, 0, 0, .16)",
+    "--shadow-card": "0 1px 0 rgba(255, 255, 255, .6) inset, 0 10px 24px -10px rgba(0, 0, 0, .45), 0 2px 4px rgba(0, 0, 0, .18)",
+    "--shadow-pop": "0 30px 60px -20px rgba(0, 0, 0, .6), 0 8px 16px rgba(0, 0, 0, .25)",
+    "--shadow-well": "inset 0 2px 12px rgba(0, 0, 0, .3)",
+    "--shadow-panel": "0 8px 24px rgba(11, 36, 33, .34)",
+    "--shadow-btn": "0 2px 0 rgba(31, 26, 21, .25)"
+  },
+  "motion": {
+    "--ease-out": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "tiers": {
+    "--tier-silver": "#7d8fa0",
+    "--tier-silver-bg": "#eef2f6",
+    "--tier-gold": "#c98a18",
+    "--tier-gold-bg": "#fff4d1",
+    "--tier-prismatic": "#9333ea",
+    "--tier-prismatic-bg": "#f5ebff"
+  },
+  "playerColors": [
+    "#d6453b",
+    "#2f7fd0",
+    "#2f9b62",
+    "#8a55c9",
+    "#d97706",
+    "#0d9488",
+    "#db2777",
+    "#8b5e34"
+  ]
+}
