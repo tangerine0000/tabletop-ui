@@ -1,0 +1,99 @@
+/* Shared game UI keyframes & reduced-motion guard */
+
+@keyframes settle {
+  0% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .78; transform: scale(1.04); }
+}
+
+@keyframes card-flip {
+  0% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.08); opacity: 0.45; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes cash-bump {
+  0% { transform: scale(1); }
+  28% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cash-bump-plus {
+  0% { transform: scale(1); color: inherit; }
+  25% { transform: scale(1.06); color: var(--good); }
+  100% { transform: scale(1); color: inherit; }
+}
+
+@keyframes cash-bump-minus {
+  0% { transform: scale(1); color: inherit; }
+  25% { transform: scale(1.06); color: var(--son); }
+  100% { transform: scale(1); color: inherit; }
+}
+
+@keyframes delta-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1.04); }
+  25%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-2px); }
+}
+
+@keyframes phase-enter {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes stamp {
+  0% { transform: scale(.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float-up {
+  0% { opacity: 0; margin-top: 8px; }
+  15% { opacity: 1; margin-top: 0; }
+  80% { opacity: 1; margin-top: -24px; }
+  100% { opacity: 0; margin-top: -32px; }
+}
+
+@keyframes wr-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bank-notice-in {
+  0% { opacity: 0; transform: translateX(18px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes strip-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+@keyframes landscape-tilt {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 75% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
