@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: ["master", "main"]
+  pull_request:
+    branches: ["master", "main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build tokens, assets, library, and showcase
+        run: npm run build
+
+      - name: Typecheck library and showcase
+        run: npm run typecheck
+
+      - name: Lint design system (showcase + styles)
+        run: npm run lint:ds && node scripts/check-design-system.mjs styles/ui.css
+
+      - name: Verify package tarball contents
+        run: |
+          TGZ="$(npm pack --silent | tail -n 1)"
+          TAR_FILES="$(tar -tzf "$TGZ")"
+          rm -f "$TGZ"
+          for req in \
+            package/dist/index.js \
+            package/dist/react/index.js \
+            package/dist/vfx2d/index.js \
+            package/styles/tokens.css \
+            package/styles/ui.css \
+            package/fonts/BeVietnamPro-400.woff2 \
+            package/agent-plugins/tabletop-ui/plugin.json \
+            package/scripts/check-design-system.mjs; do
+            echo "$TAR_FILES" | grep -qx "$req" || { echo "Missing from npm pack: $req"; exit 1; }
+          done

@@ -1,0 +1,130 @@
+/* Shared game UI keyframes & reduced-motion guard */
+
+@keyframes settle {
+  0% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .78; transform: scale(1.04); }
+}
+
+@keyframes card-flip {
+  0% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.08); opacity: 0.45; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes cash-bump {
+  0% { transform: scale(1); }
+  28% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cash-bump-plus {
+  0% { transform: scale(1); color: inherit; }
+  25% { transform: scale(1.06); color: var(--good); }
+  100% { transform: scale(1); color: inherit; }
+}
+
+@keyframes cash-bump-minus {
+  0% { transform: scale(1); color: inherit; }
+  25% { transform: scale(1.06); color: var(--son); }
+  100% { transform: scale(1); color: inherit; }
+}
+
+@keyframes delta-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1.04); }
+  25%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-2px); }
+}
+
+@keyframes phase-enter {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes picker-pop-in {
+  0% { opacity: 0; transform: translateY(4px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes menu-pop-in {
+  0% { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes drawer-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+@keyframes podium-rise {
+  0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes stamp {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+  15% { opacity: 1; transform: translate3d(0, 0, 0); }
+  80% { opacity: 1; transform: translate3d(0, -24px, 0); }
+  100% { opacity: 0; transform: translate3d(0, -32px, 0); }
+}
+
+@keyframes wr-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bank-notice-in {
+  0% { opacity: 0; transform: translateX(18px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes strip-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+@keyframes landscape-tilt {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 75% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes reduced-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 180ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 160ms !important;
+  }
+
+  .ui-sheet,
+  .ui-toast {
+    animation-name: reduced-fade !important;
+    animation-timing-function: ease !important;
+  }
+}

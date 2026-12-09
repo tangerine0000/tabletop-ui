@@ -1,0 +1,64 @@
+/* Self-hosted Saigon fonts (Be Vietnam Pro, Phudu, Saigon Digits) */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/BeVietnamPro-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/BeVietnamPro-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/BeVietnamPro-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/BeVietnamPro-700.woff2') format('woff2');
+  size-adjust: 89%;
+}
+@font-face {
+  font-family: 'Phudu';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('../fonts/Phudu.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Saigon Digits';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/SaigonDigits.woff2') format('woff2');
+  unicode-range: U+0020, U+002C, U+002E, U+0030-003A;
+  size-adjust: 110%;
+  ascent-override: 90.9%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
+.font-title {
+  font-family: var(--f-title);
+}
+.font-title-poster {
+  font-family: 'Phudu', var(--f-title);
+}
+.num {
+  font-family: var(--f-ui-num);
+  font-variant-numeric: tabular-nums;
+}
+.num-display {
+  font-family: var(--f-display-num);
+  font-variant-numeric: tabular-nums;
+}

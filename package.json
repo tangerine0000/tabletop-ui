@@ -1,0 +1,90 @@
+{
+  "name": "tabletop-ui",
+  "version": "0.1.0",
+  "description": "Shared design tokens, themes, typography, UI primitives, React components, SVG avatars/icons, WebAudio SFX, and design-system linter for web games.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "tabletop-ui-lint": "./scripts/check-design-system.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./audio": {
+      "types": "./dist/audio/sound.d.ts",
+      "import": "./dist/audio/sound.js"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "import": "./dist/assets/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens.generated.d.ts",
+      "import": "./dist/tokens.generated.js"
+    },
+    "./vfx2d": {
+      "types": "./dist/vfx2d/index.d.ts",
+      "import": "./dist/vfx2d/index.js"
+    },
+    "./tokens.css": "./styles/tokens.css",
+    "./fonts.css": "./styles/fonts.css",
+    "./motion.css": "./styles/motion.css",
+    "./ui.css": "./styles/ui.css",
+    "./fonts/*": "./fonts/*",
+    "./agent-plugins/*": "./agent-plugins/*",
+    "./themes/saigon.css": "./styles/themes/saigon.css",
+    "./themes/midnight-arcade.css": "./styles/themes/midnight-arcade.css",
+    "./themes/jade-imperial.css": "./styles/themes/jade-imperial.css",
+    "./themes/*.css": "./styles/themes/*.css"
+  },
+  "files": [
+    "dist",
+    "styles",
+    "fonts",
+    "tokens",
+    "assets/svg",
+    "scripts/check-design-system.mjs",
+    "agent-plugins",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build:showcase": "vite build",
+    "build": "npm run build:tokens && npm run build:assets && npm run build:lib && npm run build:showcase",
+    "prepare": "npm run build:tokens && npm run build:assets && npm run build:lib",
+    "dev": "vite",
+    "preview": "vite preview",
+    "lint:ds": "node scripts/check-design-system.mjs showcase",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit && tsc -p tsconfig.showcase.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}
