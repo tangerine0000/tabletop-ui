@@ -1,12 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-export type ButtonVariant = "primary" | "gold" | "ghost" | "quiet" | "link";
+export type ButtonVariant = "primary" | "danger" | "gold" | "ghost" | "quiet" | "link";
 export type ButtonSize = "md" | "sm";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   wide?: boolean;
+  loading?: boolean;
   action?: string;
   children: ReactNode;
 }
@@ -15,6 +16,8 @@ export function Button({
   variant = "primary",
   size = "md",
   wide = false,
+  loading = false,
+  disabled = false,
   action,
   className = "",
   type = "button",
@@ -32,7 +35,14 @@ export function Button({
     .join(" ");
 
   return (
-    <button type={type} className={classes} data-action={action} {...rest}>
+    <button
+      type={type}
+      className={classes}
+      data-action={action}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
+      {...rest}
+    >
       {children}
     </button>
   );

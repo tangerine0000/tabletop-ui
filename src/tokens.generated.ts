@@ -25,11 +25,12 @@ export const BASE_TOKENS = {
   "typography": {
     "--f-ui": "'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif",
     "--f-display": "'Be Vietnam Pro Display', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    "--f-title": "'Phudu', 'Be Vietnam Pro', system-ui, sans-serif",
+    "--f-title": "'Be Vietnam Pro Display', 'Be Vietnam Pro', system-ui, sans-serif",
     "--f-ui-num": "'Saigon Digits', var(--f-ui)",
     "--f-display-num": "'Saigon Digits', var(--f-display)"
   },
   "fontSize": {
+    "--fs-2xs": "10px",
     "--fs-xs": "11px",
     "--fs-sm": "12px",
     "--fs-md": "14px",
@@ -54,7 +55,24 @@ export const BASE_TOKENS = {
     "--fw-regular": "400",
     "--fw-semibold": "600",
     "--fw-bold": "700",
-    "--fw-heavy": "800"
+    "--fw-heavy": "700"
+  },
+  "layout": {
+    "--topbar-h": "60px",
+    "--z-base": "0",
+    "--z-hud": "15",
+    "--z-floating": "24",
+    "--z-stage": "25",
+    "--z-inspect": "26",
+    "--z-banner": "28",
+    "--z-topbar": "30",
+    "--z-mobile-icons": "32",
+    "--z-drawer": "38",
+    "--z-modal": "40",
+    "--z-menu": "45",
+    "--z-guard": "48",
+    "--z-notify": "50",
+    "--z-toast": "60"
   },
   "radius": {
     "--r-xs": "4px",
@@ -84,15 +102,27 @@ export const BASE_TOKENS = {
     "--shadow-btn": "0 2px 0 rgba(31, 26, 21, .25)"
   },
   "motion": {
-    "--ease-out": "cubic-bezier(0.22, 1, 0.36, 1)"
+    "--ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "--ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+    "--ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)"
   },
   "tiers": {
-    "--tier-silver": "#7d8fa0",
-    "--tier-silver-bg": "#eef2f6",
-    "--tier-gold": "#c98a18",
-    "--tier-gold-bg": "#fff4d1",
-    "--tier-prismatic": "#9333ea",
-    "--tier-prismatic-bg": "#f5ebff"
+    "--tier-silver": "#64748b",
+    "--tier-silver-border": "#94a3b8",
+    "--tier-silver-bg": "#f1f5f9",
+    "--tier-silver-bg-end": "#cbd5e1",
+    "--tier-silver-ink": "#1e293b",
+    "--tier-gold": "#d97706",
+    "--tier-gold-border": "#f59e0b",
+    "--tier-gold-bg": "#fffbeb",
+    "--tier-gold-bg-end": "#fde68a",
+    "--tier-gold-ink": "#78350f",
+    "--tier-prismatic": "#7c3aed",
+    "--tier-prismatic-border": "#8b5cf6",
+    "--tier-prismatic-bg": "#f5f3ff",
+    "--tier-prismatic-bg-mid": "#ede9fe",
+    "--tier-prismatic-bg-end": "#e0f2fe",
+    "--tier-prismatic-ink": "#4c1d95"
   }
 } as const;
 
@@ -143,18 +173,7 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
       "--felt-dot": "#e6d3ad",
       "--board-hi": "#fff7e6",
       "--board-lo": "#baa47e",
-      "--die-face": "#f2e8d4",
-      "--chance-1": "#fff9e6",
-      "--chance-2": "#ffecb8",
-      "--chance-edge": "#e0b84c",
-      "--chance-tag": "#9a5b13",
-      "--chance-text": "#3d2808",
-      "--chance-stub": "#d48b1e",
-      "--chance-perf": "#fff3cf",
-      "--chest-1": "#fff5f2",
-      "--chest-2": "#ffe0d6",
-      "--chest-edge": "#d9786c",
-      "--chest-text": "#421b16"
+      "--die-face": "#f2e8d4"
     },
     "effects": {
       "--ring-gold": "0 0 0 3px var(--gold)",
@@ -212,18 +231,7 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
       "--felt-dot": "#dfd9ca",
       "--board-hi": "#ffffff",
       "--board-lo": "#b0aa9a",
-      "--die-face": "#f5f2ea",
-      "--chance-1": "#fff9e6",
-      "--chance-2": "#ffecb8",
-      "--chance-edge": "#e0b84c",
-      "--chance-tag": "#9a5b13",
-      "--chance-text": "#3d2808",
-      "--chance-stub": "#d48b1e",
-      "--chance-perf": "#fff3cf",
-      "--chest-1": "#fff5f5",
-      "--chest-2": "#ffe0e0",
-      "--chest-edge": "#d97878",
-      "--chest-text": "#421616"
+      "--die-face": "#f5f2ea"
     },
     "effects": {
       "--ring-gold": "0 0 0 3px var(--gold)",
@@ -281,18 +289,7 @@ export const THEMES: Record<ThemeId, ThemeMeta> = {
       "--felt-dot": "#e6d3ad",
       "--board-hi": "#fff6e3",
       "--board-lo": "#b9a580",
-      "--die-face": "#efe6d4",
-      "--chance-1": "#fff9e6",
-      "--chance-2": "#ffecb8",
-      "--chance-edge": "#e0b84c",
-      "--chance-tag": "#9a5b13",
-      "--chance-text": "#3d2808",
-      "--chance-stub": "#d48b1e",
-      "--chance-perf": "#fff3cf",
-      "--chest-1": "#fff5f2",
-      "--chest-2": "#ffe0d6",
-      "--chest-edge": "#d9786c",
-      "--chest-text": "#421b16"
+      "--die-face": "#efe6d4"
     },
     "effects": {
       "--ring-gold": "0 0 0 3px var(--gold)",

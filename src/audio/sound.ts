@@ -8,12 +8,7 @@ export type SoundKind =
   | "cash_out"
   | "alert"
   | "urgent"
-  | "win"
-  // Backward-compatible aliases from monopoly-mayhem
-  | "buy"
-  | "gavel"
-  | "monopoly"
-  | "jail";
+  | "win";
 
 export interface SoundEngineOptions {
   storageKey?: string;
@@ -82,7 +77,8 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
     const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainVal, now + 0.003);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -102,17 +98,14 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
         tone(520, 0.03, "sine", 0.025, 0);
         break;
       case "confirm":
-      case "buy":
         tone(523.25, 0.08, "triangle", 0.07, 0);
         tone(659.25, 0.12, "triangle", 0.07, 0.07);
         break;
       case "action":
-      case "gavel":
         tone(392, 0.06, "triangle", 0.06, 0);
         tone(523.25, 0.11, "triangle", 0.06, 0.07);
         break;
       case "celebration":
-      case "monopoly":
         tone(523.25, 0.09, "triangle", 0.07, 0);
         tone(659.25, 0.09, "triangle", 0.07, 0.09);
         tone(783.99, 0.18, "triangle", 0.08, 0.18);
@@ -126,7 +119,6 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
         tone(247, 0.14, "sine", 0.05, 0.07);
         break;
       case "alert":
-      case "jail":
         tone(440, 0.12, "sawtooth", 0.04, 0);
         tone(311, 0.2, "sawtooth", 0.04, 0.13);
         break;
@@ -147,6 +139,9 @@ export function createSoundEngine(options: SoundEngineOptions = {}): SoundEngine
     setMuted: (next: boolean) => {
       muted = next;
       saveMuted(next);
+      if (next && audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
     },
     play,
   };

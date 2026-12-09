@@ -199,7 +199,7 @@ export function App() {
                   <Field label="Chế độ chơi" htmlFor="sc-mode">
                     <Select id="sc-mode" defaultValue="standard">
                       <option value="standard">Tiêu chuẩn</option>
-                      <option value="mayhem">Hỗn loạn (Mayhem)</option>
+                      <option value="arcade">Nhanh (Arcade)</option>
                     </Select>
                   </Field>
                   <MoneyLabel amount={1500000} tone="plus" />
@@ -262,11 +262,11 @@ export function App() {
           {section === "typography" ? (
             <Card className="sc-section">
               <h2 className="sc-section-title">Typography & Vietnamese Diacritics</h2>
-              <p className="font-title sc-type-sample-3xl">
-                PHUDU DISPLAY · CỜ TỶ PHÚ SÀI GÒN
+              <p className="font-title-poster sc-type-sample-3xl">
+                PHUDU POSTER · SAIGON RETRO TABLETOP
               </p>
               <p className="sc-type-sample-lg">
-                Be Vietnam Pro: Tiếng Việt có dấu rõ nét — Ă Â Đ Ê Ô Ơ Ư · Đổ xí ngầu, mua đất Sài Gòn!
+                Be Vietnam Pro: Tiếng Việt có dấu rõ nét — Ă Â Đ Ê Ô Ơ Ư · Vào bàn chơi ngay!
               </p>
               <p className="num sc-type-sample-2xl">
                 Saigon Digits: 0123456789 · +1,500,000đ
@@ -306,7 +306,7 @@ export function App() {
 
           {section === "assets" ? (
             <Card className="sc-section">
-              <h2 className="sc-section-title">20 Saigon Enamel Avatars</h2>
+              <h2 className="sc-section-title">36 Enamel Avatars</h2>
               {AVATAR_THEMES.map((group) => (
                 <div key={group.id} className="sc-col">
                   <strong>{group.nameVi} ({group.nameEn})</strong>

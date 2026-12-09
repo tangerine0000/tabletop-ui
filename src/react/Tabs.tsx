@@ -1,4 +1,38 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import {
+  useCallback,
+  type ButtonHTMLAttributes,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+
+export function useRovingTabs<T extends string>(
+  keys: readonly T[],
+  activeKey: T,
+  onChange: (key: T) => void
+) {
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLElement>) => {
+      const idx = keys.indexOf(activeKey);
+      if (idx === -1 || keys.length === 0) return;
+      let nextIdx: number | null = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % keys.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + keys.length) % keys.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = keys.length - 1;
+      if (nextIdx === null) return;
+      e.preventDefault();
+      const nextKey = keys[nextIdx];
+      onChange(nextKey);
+      const tablist = e.currentTarget.closest('[role="tablist"]');
+      const nextTab = tablist?.querySelectorAll<HTMLElement>('[role="tab"]')[nextIdx];
+      nextTab?.focus();
+    },
+    [keys, activeKey, onChange]
+  );
+
+  return { onKeyDown };
+}
 
 export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
   size?: "md" | "sm";

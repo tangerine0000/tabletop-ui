@@ -1,35 +1,40 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { DialogShell } from "./DialogShell";
 
 export interface ModalProps {
   open: boolean;
   onClose: () => void;
   label: string;
   className?: string;
+  role?: "dialog" | "alertdialog";
+  closeOnBackdrop?: boolean;
+  closeOnEscape?: boolean;
   children: ReactNode;
 }
 
-export function Modal({ open, onClose, label, className = "", children }: ModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
-
+export function Modal({
+  open,
+  onClose,
+  label,
+  className = "",
+  role = "dialog",
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  children,
+}: ModalProps) {
   return (
-    <div
-      className={`ui-backdrop ${className}`.trim()}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <DialogShell
+      open={open}
+      onClose={onClose}
+      ariaLabel={label}
+      role={role}
+      closeOnBackdrop={closeOnBackdrop}
+      closeOnEscape={closeOnEscape}
+      autoEscape
+      backdropClassName={`ui-backdrop ${className}`.trim()}
+      sheetClassName="ui-modal"
     >
-      <div className="ui-modal" role="dialog" aria-modal="true" aria-label={label}>
-        {children}
-      </div>
-    </div>
+      {children}
+    </DialogShell>
   );
 }

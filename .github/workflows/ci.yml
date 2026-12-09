@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ["master", "main"]
+  pull_request:
+    branches: ["master", "main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build tokens, assets, library, and showcase
+        run: npm run build
+
+      - name: Typecheck library and showcase
+        run: npm run typecheck
+
+      - name: Lint design system (showcase + styles)
+        run: npm run lint:ds && node scripts/check-design-system.mjs styles/ui.css
+
+      - name: Verify package tarball contents
+        run: |
+          PACK_FILES="$(npm pack --dry-run --ignore-scripts --json | node -e 'const d = JSON.parse(require("fs").readFileSync(0, "utf8")); const pkg = Array.isArray(d) ? d[0] : Object.values(d)[0]; console.log(pkg.files.map(f => f.path).join("\n"))')"
+          for req in \
+            dist/index.js \
+            dist/react/index.js \
+            dist/vfx2d/index.js \
+            styles/tokens.css \
+            styles/ui.css \
+            fonts/BeVietnamPro-400.woff2 \
+            agent-plugins/tabletop-ui/plugin.json \
+            scripts/check-design-system.mjs; do
+            echo "$PACK_FILES" | grep -qx "$req" || { echo "Missing from npm pack: $req"; exit 1; }
+          done

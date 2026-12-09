@@ -38,6 +38,9 @@ ${formatBlock(base.fontSize)}
   /* Font weights */
 ${formatBlock(base.fontWeight)}
 
+  /* Layout & z-index scale */
+${formatBlock(base.layout)}
+
   /* Corner radii */
 ${formatBlock(base.radius)}
 
@@ -66,8 +69,12 @@ ${formatBlock(defaultTheme.effects)}
   padding: 0;
 }
 
-button {
+button,
+[role="button"] {
   font: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 html,
@@ -78,6 +85,17 @@ body {
   font-size: var(--fs-md);
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 
 body {
@@ -154,6 +172,7 @@ export const BASE_TOKENS = ${JSON.stringify(
     typography: base.typography,
     fontSize: base.fontSize,
     fontWeight: base.fontWeight,
+    layout: base.layout,
     radius: base.radius,
     spacing: base.spacing,
     shadow: base.shadow,

@@ -28,8 +28,10 @@
   width: 100%;
 }
 
-.ui-btn:hover:not(:disabled) {
-  filter: brightness(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .ui-btn:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
 }
 
 .ui-btn:active:not(:disabled) {
@@ -47,6 +49,12 @@
   box-shadow: var(--bevel-son);
 }
 
+.ui-btn--danger {
+  color: var(--white);
+  background: linear-gradient(var(--son), var(--son-deep));
+  box-shadow: var(--bevel-son);
+}
+
 .ui-btn--gold {
   color: var(--ink-warm);
   background: linear-gradient(var(--gold-light), var(--ochre));
@@ -59,7 +67,7 @@
   box-shadow: var(--bevel-plaster);
 }
 
-.ui-btn.ui-sm:is(.ui-btn--primary, .ui-btn--gold) {
+.ui-btn.ui-sm:is(.ui-btn--primary, .ui-btn--gold, .ui-btn--danger) {
   box-shadow: var(--bevel-sm);
 }
 
@@ -113,6 +121,24 @@
   flex-shrink: 0;
 }
 
+.ui-btn[aria-busy="true"] {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.ui-btn[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: var(--sp-3);
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--r-round);
+  animation: wr-spin 0.7s linear infinite;
+}
+
 /* ---------- Icon Buttons ---------- */
 .ui-icon-btn {
   width: 36px;
@@ -124,11 +150,24 @@
   display: grid;
   place-items: center;
   color: inherit;
+  transition: transform 160ms var(--ease-out);
+}
+
+.ui-icon-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ui-icon-btn > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
 }
 
 .ui-icon-btn svg {
   width: 16px;
   height: 16px;
+  display: block;
 }
 
 .ui-icon-btn--on-color {
@@ -155,7 +194,11 @@
   font: var(--fw-semibold) var(--fs-sm) var(--f-ui);
   color: var(--ink-2);
   text-align: left;
-  transition: border-color 120ms var(--ease-out), background 120ms var(--ease-out);
+  transition: border-color 120ms var(--ease-out), background 120ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.ui-chip:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .ui-chip:hover:not(:disabled) {
@@ -397,6 +440,11 @@
   overflow-y: auto;
   background: color-mix(in srgb, var(--table-deep) 72%, transparent);
   backdrop-filter: blur(4px);
+  animation: fade-in 180ms var(--ease-out);
+}
+
+.ui-backdrop--plain {
+  backdrop-filter: none;
 }
 
 .ui-modal {
@@ -439,7 +487,14 @@
   border-radius: var(--r-sm);
   box-shadow: var(--shadow-card);
   font: var(--fw-semibold) var(--fs-sm)/1.25 var(--f-ui);
-  animation: pop-in 220ms var(--ease-out);
+  transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+@starting-style {
+  .ui-toast {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
 }
 
 .ui-toast-text {
@@ -558,7 +613,7 @@
 }
 
 /* ---------- Focus Rings ---------- */
-:is(.ui-btn, .ui-icon-btn, .ui-chip, .ui-tab, .ui-switch, .ui-toast-close):focus-visible,
+:is(.ui-btn, .ui-icon-btn, .ui-chip, .ui-tab, .ui-switch, .ui-toast-close, .ui-input):focus-visible,
 .ui-focus {
   outline: var(--ring-focus);
   outline-offset: 2px;

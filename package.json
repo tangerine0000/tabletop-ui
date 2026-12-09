@@ -28,10 +28,16 @@
       "types": "./dist/tokens.generated.d.ts",
       "import": "./dist/tokens.generated.js"
     },
+    "./vfx2d": {
+      "types": "./dist/vfx2d/index.d.ts",
+      "import": "./dist/vfx2d/index.js"
+    },
     "./tokens.css": "./styles/tokens.css",
     "./fonts.css": "./styles/fonts.css",
     "./motion.css": "./styles/motion.css",
     "./ui.css": "./styles/ui.css",
+    "./fonts/*": "./fonts/*",
+    "./agent-plugins/*": "./agent-plugins/*",
     "./themes/saigon.css": "./styles/themes/saigon.css",
     "./themes/midnight-arcade.css": "./styles/themes/midnight-arcade.css",
     "./themes/jade-imperial.css": "./styles/themes/jade-imperial.css",
@@ -44,7 +50,7 @@
     "tokens",
     "assets/svg",
     "scripts/check-design-system.mjs",
-    "agent-rules",
+    "agent-plugins",
     "docs",
     "README.md"
   ],
@@ -54,6 +60,7 @@
     "build:lib": "tsc -p tsconfig.lib.json",
     "build:showcase": "vite build",
     "build": "npm run build:tokens && npm run build:assets && npm run build:lib && npm run build:showcase",
+    "prepare": "npm run build:tokens && npm run build:assets && npm run build:lib",
     "dev": "vite",
     "preview": "vite preview",
     "lint:ds": "node scripts/check-design-system.mjs showcase",

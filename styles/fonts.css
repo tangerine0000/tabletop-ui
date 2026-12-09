@@ -51,6 +51,9 @@
 .font-title {
   font-family: var(--f-title);
 }
+.font-title-poster {
+  font-family: 'Phudu', var(--f-title);
+}
 .num {
   font-family: var(--f-ui-num);
   font-variant-numeric: tabular-nums;

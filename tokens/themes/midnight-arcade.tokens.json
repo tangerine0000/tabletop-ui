@@ -44,18 +44,7 @@
     "--felt-dot": "#dfd9ca",
     "--board-hi": "#ffffff",
     "--board-lo": "#b0aa9a",
-    "--die-face": "#f5f2ea",
-    "--chance-1": "#fff9e6",
-    "--chance-2": "#ffecb8",
-    "--chance-edge": "#e0b84c",
-    "--chance-tag": "#9a5b13",
-    "--chance-text": "#3d2808",
-    "--chance-stub": "#d48b1e",
-    "--chance-perf": "#fff3cf",
-    "--chest-1": "#fff5f5",
-    "--chest-2": "#ffe0e0",
-    "--chest-edge": "#d97878",
-    "--chest-text": "#421616"
+    "--die-face": "#f5f2ea"
   },
   "effects": {
     "--ring-gold": "0 0 0 3px var(--gold)",
