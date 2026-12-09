@@ -26,6 +26,9 @@ jobs:
       - name: Build tokens, assets, library, and showcase
         run: npm run build
 
+      - name: Ensure committed dist and generated outputs are up to date
+        run: git diff --exit-code dist/ styles/ src/tokens.generated.ts src/assets/svgData.generated.ts && test -z "$(git ls-files --others --exclude-standard dist/)"
+
       - name: Typecheck library and showcase
         run: npm run typecheck
 
