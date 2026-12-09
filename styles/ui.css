@@ -451,6 +451,7 @@
   display: contents;
 }
 
+.ui-backdrop > *,
 .ui-modal > * {
   margin: auto;
 }

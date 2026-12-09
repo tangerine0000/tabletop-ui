@@ -19,7 +19,7 @@ Hệ thống Design System, UI Kit & 2D Canvas VFX dùng chung cho toàn bộ c�
 ## Cài đặt vào dự án game mới
 
 ```bash
-npm install github:tangerine0000/tabletop-ui#v0.1.1
+npm install github:tangerine0000/tabletop-ui#v0.1.2
 ```
 
 > Lưu ý cho npm 12+: thêm `allow-git=root` vào file `.npmrc` của dự án consumer để cho phép cài đặt dependency từ GitHub.
