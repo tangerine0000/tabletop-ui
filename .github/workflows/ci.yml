@@ -34,15 +34,17 @@ jobs:
 
       - name: Verify package tarball contents
         run: |
-          PACK_FILES="$(npm pack --dry-run --ignore-scripts --json | node -e 'const d = JSON.parse(require("fs").readFileSync(0, "utf8")); const pkg = Array.isArray(d) ? d[0] : Object.values(d)[0]; console.log(pkg.files.map(f => f.path).join("\n"))')"
+          TGZ="$(npm pack --silent | tail -n 1)"
+          TAR_FILES="$(tar -tzf "$TGZ")"
+          rm -f "$TGZ"
           for req in \
-            dist/index.js \
-            dist/react/index.js \
-            dist/vfx2d/index.js \
-            styles/tokens.css \
-            styles/ui.css \
-            fonts/BeVietnamPro-400.woff2 \
-            agent-plugins/tabletop-ui/plugin.json \
-            scripts/check-design-system.mjs; do
-            echo "$PACK_FILES" | grep -qx "$req" || { echo "Missing from npm pack: $req"; exit 1; }
+            package/dist/index.js \
+            package/dist/react/index.js \
+            package/dist/vfx2d/index.js \
+            package/styles/tokens.css \
+            package/styles/ui.css \
+            package/fonts/BeVietnamPro-400.woff2 \
+            package/agent-plugins/tabletop-ui/plugin.json \
+            package/scripts/check-design-system.mjs; do
+            echo "$TAR_FILES" | grep -qx "$req" || { echo "Missing from npm pack: $req"; exit 1; }
           done
